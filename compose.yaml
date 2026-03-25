@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16
+    restart: always
+    shm_size: 128mb
+    environment:
+      POSTGRES_DB: password_manager
+      POSTGRES_USER: pm_app
+      POSTGRES_PASSWORD: 3ak7sQ3XNtDPM1
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+    - "8081:8080"
+  keycloak:
+    image: keycloak
+volumes:
+  db_data:

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Rejestracja</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="container">
+    <div class="nav">
+        <div class="brand"><span>Password Manager</span><span class="badge">rejestracja</span></div>
+        <div class="actions">
+            <a class="btn" href="/index.html">Start</a>
+            <a class="btn primary" href="/login.html">Logowanie</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h1 class="h1">Utwórz konto</h1>
+
+        <form class="form" id="registerForm" novalidate>
+            <div class="row two">
+                <div>
+                    <label>Email</label>
+                    <input type="email" id="regEmail" required placeholder="Adres e-mail">
+                </div>
+                <div>
+                    <label>Hasło</label>
+                    <input type="password" id="regPassword" minlength="12" required placeholder="min. 12 znaków">
+                    <div class="small">Wpisuj — wskaźnik siły aktualizuje się na żywo.</div>
+                </div>
+            </div>
+
+            <div class="row two">
+                <div>
+                    <label>Powtórz hasło</label>
+                    <input type="password" id="regPassword2" minlength="12" required placeholder="powtórz hasło">
+                    <div class="small" id="matchHint"></div>
+                </div>
+
+                <div>
+                    <label>Siła hasła</label>
+                    <div class="notice" id="strengthBox" style="display:block;">
+                        <span id="strengthText">—</span>
+                        <div style="margin-top:8px; border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+                            <div id="strengthBar" style="height:10px; width:0%; background: linear-gradient(135deg,#ff5c70,#ffcc66,#35d07f);"></div>
+                        </div>
+                        <div class="small" id="entropyText"></div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn primary" id="registerBtn" type="submit">Zarejestruj</button>
+            <div id="regMsg" class="notice" style="display:none;"></div>
+        </form>
+    </div>
+</div>
+
+<script defer src="/app.js"></script>
+</body>
+</html>

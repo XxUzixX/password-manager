@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Logowanie</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="container">
+    <div class="nav">
+        <div class="brand"><span>Password Manager</span><span class="badge">logowanie</span></div>
+        <div class="actions">
+            <a class="btn" href="/index.html">Start</a>
+            <a class="btn" href="/register.html">Rejestracja</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h1 class="h1">Zaloguj się</h1>
+        <p class="p">Logowanie jest sesyjne (cookie). Po zalogowaniu przechodzisz do vault.</p>
+
+        <form class="form" id="loginForm">
+            <div class="row two">
+                <div>
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div>
+                    <label>Hasło</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+            </div>
+
+            <button class="btn primary" type="submit">Zaloguj</button>
+            <div id="loginMsg" class="notice" style="display:none;"></div>
+        </form>
+    </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

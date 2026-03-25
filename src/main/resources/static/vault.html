@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Vault</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="container">
+  <div class="nav">
+    <div class="brand"><span>Password Manager</span><span class="badge">vault</span></div>
+    <div class="actions">
+      <button class="btn danger" id="logoutBtn" type="button">Wyloguj</button>
+    </div>
+  </div>
+
+  <div class="grid two">
+    <div class="card">
+      <h1 class="h1">Dodaj wpis</h1>
+      <p class="p">Witryna i email są opcjonalne. Możesz wpisać własne hasło albo zostawić puste i wygenerować.</p>
+
+      <form class="form" id="entryForm">
+        <div class="row two">
+          <div>
+            <label>Witryna (opcjonalnie)</label>
+            <input type="text" id="site" placeholder="np. example.com">
+          </div>
+          <div>
+            <label>Email (opcjonalnie)</label>
+            <input type="email" id="accountEmail" placeholder="Adres e-mail">
+          </div>
+        </div>
+
+        <div>
+          <label>Opis (opcjonalnie)</label>
+          <textarea id="description" placeholder="np. konto do pracy / 2FA włączone"></textarea>
+        </div>
+
+        <div class="row two">
+          <div>
+            <label>Twoje hasło (opcjonalnie)</label>
+            <input type="text" id="manualPassword" placeholder="Zostaw puste, aby wygenerować">
+          </div>
+          <div>
+            <label>Długość generowanego (12–128)</label>
+            <input type="number" id="genLength" min="12" max="128" value="20">
+            <div class="small">Używane tylko gdy pole „Twoje hasło” jest puste.</div>
+          </div>
+        </div>
+
+        <button class="btn primary" type="submit">Zapisz wpis</button>
+        <div id="entryMsg" class="notice" style="display:none;"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h1 class="h1">Lista wpisów</h1>
+
+      <div id="listMsg" class="notice" style="display:none;"></div>
+
+      <table class="table" id="entriesTable">
+        <thead>
+        <tr>
+          <th>Witryna</th>
+          <th>Email</th>
+          <th>Opis</th>
+          <th>Hasło</th>
+          <th>Data</th>
+          <th></th>
+        </tr>
+        </thead>
+        <tbody id="entriesBody">
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
